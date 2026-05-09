@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Farmer Dashboard</title>
+
+<style>
+
+/* GLOBAL */
+body{
+margin:0;
+font-family:Poppins, sans-serif;
+background:linear-gradient(135deg,#0f2027,#2c5364,#00c9a7);
+color:white;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:rgba(0,0,0,0.3);
+backdrop-filter:blur(10px);
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+.nav-right{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.nav-right a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.profile{
+width:40px;
+height:40px;
+border-radius:50%;
+object-fit:cover;
+border:2px solid #00e676;
+}
+
+/* WELCOME TEXT */
+.welcome{
+text-align:center;
+margin-top:30px;
+font-size:28px;
+font-weight:bold;
+}
+
+/* CARDS */
+.cards{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+padding:40px;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(15px);
+padding:30px;
+width:250px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.05);
+box-shadow:0 0 30px rgba(0,255,150,0.5);
+}
+
+.card h3{
+margin-bottom:10px;
+}
+
+.card p{
+font-size:14px;
+opacity:0.8;
+}
+
+.card a{
+display:inline-block;
+margin-top:10px;
+padding:8px 15px;
+background:#00e676;
+color:black;
+border-radius:5px;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.cards{
+flex-direction:column;
+align-items:center;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+<div class="logo">🌾 SmartAgri</div>
+
+<div class="nav-right">
+<a href="/">Home</a>
+<a href="/dashboard">Dashboard</a>
+<a href="/logout">Logout</a>
+
+<!-- PROFILE IMAGE -->
+<img src="/static/profiles/{{session['photo']}}" class="profile">
+
+</div>
+
+</div>
+
+<!-- WELCOME -->
+<div class="welcome">
+👨‍🌾 Welcome, Farmer!
+</div>
+
+<!-- CARDS -->
+<div class="cards">
+
+<div class="card">
+<h3>🌾 Crop Recommendation</h3>
+<p>Best crop based on soil & weather</p>
+<a href="/crop-recommend">Open</a>
+</div>
+
+<div class="card">
+<h3>📈 Yield Prediction</h3>
+<p>Predict crop production using AI</p>
+<a href="/predict">Open</a>
+</div>
+
+<div class="card">
+<h3>🌦️ Weather Info</h3>
+<p>Check current & future weather</p>
+<a href="/weather">Open</a>
+</div>
+
+<div class="card">
+<h3>💰 Market Price</h3>
+<p>Check crop market rates</p>
+<a href="/market">Open</a>
+</div>
+
+
+<div class="card">
+<h3>🧪 Fertilizer Suggestion</h3>
+<p>Best fertilizer recommendation</p>
+<a href="/fertilizer">Open</a>
+</div>
+
+<div class="card">
+<h3>📊 Farming Tips</h3>
+<p>Smart tips for better farming</p>
+<a href="/tips">Open</a>
+</div>
+
+</div>
+
+</body>
+</html>

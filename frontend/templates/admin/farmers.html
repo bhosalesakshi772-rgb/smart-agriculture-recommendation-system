@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Farmers Management</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+}
+
+body{
+display:flex;
+background:#f4f7fa;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:250px;
+background:#2c4b8e;
+color:white;
+padding:20px;
+}
+
+.sidebar img{
+width:140px;
+display:block;
+margin:0 auto 20px;
+border-radius:50%;
+}
+
+.sidebar a{
+display:block;
+padding:12px;
+margin:6px 0;
+color:white;
+text-decoration:none;
+border-radius:6px;
+font-size:15px;
+}
+
+.sidebar a:hover{
+background:rgba(255,255,255,0.2);
+}
+
+/* MAIN */
+.main{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+/* NAVBAR */
+/* NAVBAR */
+.navbar{
+background:#2c4b8e;
+color:white;
+padding:15px;
+text-align:center;   /* ✅ center text */
+font-size:16px;
+font-weight:100;
+}
+
+
+/* CONTAINER */
+.container{
+padding:30px;
+}
+
+/* SEARCH */
+.search-box{
+margin-bottom:20px;
+}
+
+.search-box input{
+padding:10px;
+width:280px;
+border-radius:8px;
+border:1px solid #ccc;
+outline:none;
+}
+
+/* TABLE */
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+th,td{
+padding:14px;
+text-align:left;
+}
+
+th{
+background:#2c4b8e;;
+color:white;
+}
+
+tr{
+border-bottom:1px solid #eee;
+}
+
+tr:hover{
+background:#f9f9f9;
+}
+
+/* DELETE BUTTON */
+.delete-btn{
+padding:6px 12px;
+background:#f44336;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.delete-btn:hover{
+background:#d32f2f;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+<img src="{{ url_for('static', filename='images/logo.jpeg') }}">
+
+
+<a href="/admin/dashboard">Dashboard</a>
+<a href="/admin/farmers">Farmers</a>
+<a href="/admin/crop_dashboard">Crop Recommendation</a>
+<a href="/admin/yield_dashboard">Yield Prediction</a>
+<a href="#">Fertilizer Suggestion</a>
+<a href="/admin/market_dashboard">Market Dashboard</a>
+<a href="/admin/weather">Weather Info</a>
+<a href="#">Farming Tips</a>
+<a href="/logout">Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- NAVBAR -->
+<div class="navbar">
+<h2>FARMERS MANAGEMENT</h2>
+</div>
+
+<div class="container">
+
+<!-- SEARCH -->
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search farmer by name..." onkeyup="searchTable()">
+</div>
+
+<!-- CSV BUTTON -->
+<a href="/admin/export_farmers">
+<button style="margin-bottom:15px;background:#2196f3;color:white;padding:8px 15px;border:none;border-radius:6px;cursor:pointer;">
+Download CSV
+</button>
+</a>
+
+<table id="farmerTable">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for f in farmers %}
+<tr>
+<td>{{f[0]}}</td>
+<td>{{f[1]}}</td>
+<td>{{f[2]}}</td>
+
+<td>
+<a href="/admin/farmer/{{f[0]}}">View</a> |
+<a href="/admin/edit_farmer/{{f[0]}}">Edit</a> |
+<a href="/admin/delete_farmer/{{f[0]}}" onclick="return confirm('Delete?')">
+<button class="delete-btn">Delete</button>
+</a>
+</td>
+
+</tr>
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- SEARCH SCRIPT -->
+<script>
+function searchTable() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let rows = document.querySelectorAll("#farmerTable tbody tr");
+
+    rows.forEach(row => {
+        let name = row.cells[1].innerText.toLowerCase();
+        if(name.includes(input)){
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>

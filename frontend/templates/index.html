@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Yield Prediction</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+/* BACKGROUND */
+body{
+margin:0;
+font-family:Poppins;
+background:linear-gradient(135deg,#0f2027,#2c5364,#00c9a7);
+color:white;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+padding:15px 40px;
+background:rgba(0,0,0,0.3);
+backdrop-filter:blur(10px);
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:500;
+}
+
+/* MAIN LAYOUT */
+.main{
+display:flex;
+justify-content:center;
+align-items:flex-start;
+gap:50px;
+padding:50px;
+flex-wrap:wrap;
+}
+
+/* FORM CARD */
+.container{
+flex:1;
+min-width:350px;
+max-width:420px;
+background:rgba(255,255,255,0.08);
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 25px rgba(0,0,0,0.3);
+}
+
+.container h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+/* INPUTS */
+input,select{
+width:98%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+outline:none;
+font-size:14px;
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:12px;
+background:#00e676;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+background:#00c853;
+transform:scale(1.02);
+}
+
+/* RESULT CARD */
+.result-box{
+flex:1;
+min-width:400px;
+max-width:600px;
+background:rgba(255,255,255,0.08);
+padding:35px;
+border-radius:20px;
+text-align:center;
+backdrop-filter:blur(20px);
+box-shadow:0 0 30px rgba(0,0,0,0.4);
+animation:fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* VALUE */
+.value{
+font-size:48px;
+font-weight:bold;
+margin:15px 0;
+letter-spacing:2px;
+}
+
+/* BADGE */
+.badge{
+padding:8px 18px;
+border-radius:20px;
+font-weight:bold;
+display:inline-block;
+margin-bottom:15px;
+}
+
+.high{background:#00c853;}
+.medium{background:#ff9800;}
+.low{background:#f44336;}
+
+/* INFO */
+.info{
+margin-top:20px;
+text-align:left;
+padding-left:30px;
+}
+
+.info p{
+margin:8px 0;
+font-size:15px;
+}
+
+/* BUTTONS */
+.btns{
+margin-top:25px;
+}
+
+.btns a{
+padding:10px 20px;
+background:#00e676;
+color:black;
+border-radius:6px;
+text-decoration:none;
+margin-right:10px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.btns a:hover{
+background:#00c853;
+}
+
+/* CHART */
+canvas{
+margin-top:25px;
+height:300px !important;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+<div>🌾 SmartAgri AI</div>
+<div>
+<a href="/">Home</a>
+<a href="/dashboard">Dashboard</a>
+<a href="/logout">Logout</a>
+</div>
+</div>
+
+<div class="main">
+
+<!-- LEFT FORM -->
+<div class="container">
+
+<h2>📈 Yield Prediction</h2>
+
+<form method="POST" action="/predict">  
+
+<select name="Area" required>
+<option value="">Select Area</option>
+{% for area in area_options %}
+<option value="{{area}}">{{area}}</option>
+{% endfor %}
+</select>
+
+<select name="Item" required>
+<option value="">Select Crop</option>
+{% for crop in crop_options %}
+<option value="{{crop}}">{{crop}}</option>
+{% endfor %}
+</select>
+
+<input type="number" name="Year" placeholder="Year" required>
+<input type="number" step="any" name="average_rain_fall_mm_per_year" placeholder="Rainfall" required>
+<input type="number" step="any" name="pesticides_tonnes" placeholder="Pesticides" required>
+<input type="number" step="any" name="avg_temp" placeholder="Temperature" required>
+
+<button type="submit">Predict</button>
+
+</form>
+
+</div>
+
+<!-- RIGHT RESULT -->
+{% if prediction is not none %}
+
+<div class="result-box">
+
+<h2>🌾 Predicted Yield</h2>
+
+<div class="value">{{prediction}}</div>
+
+<!-- STATUS -->
+{% if prediction|float > 5000 %}
+<div class="badge high">🔥 High Yield</div>
+{% elif prediction|float > 2000 %}
+<div class="badge medium">⚡ Medium Yield</div>
+{% else %}
+<div class="badge low">⚠️ Low Yield</div>
+{% endif %}
+
+<!-- INSIGHT -->
+<p style="opacity:0.8;">
+AI Insight:
+<b>
+{% if prediction|float > 5000 %}
+Excellent 🌱
+{% elif prediction|float > 2000 %}
+Moderate 🌿
+{% else %}
+Needs Improvement 🌾
+{% endif %}
+</b>
+</p>
+
+<!-- INFO -->
+<div class="info">
+<p>💰 Profit: ₹ {{profit}}</p>
+<p>🌦️ Weather: {{weather_msg}}</p>
+<p>🤖 Suggestion: {{suggestion}}</p>
+<p>📊 Confidence: {{confidence}}%</p>
+<p>📈 Last Year: {{last_year_yield}}</p>
+</div>
+
+<!-- GRAPH -->
+<canvas id="chart"></canvas>
+
+<!-- BUTTONS -->
+<div class="btns">
+<a href="/predict">🔄 Try Again</a>
+<a href="/dashboard">🏠 Dashboard</a>
+</div>
+
+</div>
+
+<script>
+var ctx = document.getElementById('chart');
+
+new Chart(ctx,{
+type:'line',
+data:{
+labels:["Low","Current","High"],
+datasets:[{
+label:"Yield Trend",
+data:[{{prediction - 2000}}, {{prediction}}, {{prediction + 1500}}],
+borderColor:"#00e676",
+backgroundColor:"rgba(0,230,118,0.2)",
+tension:0.4,
+fill:true,
+pointBackgroundColor:"#fff",
+pointBorderColor:"#00e676",
+pointRadius:6
+}]
+},
+options:{
+responsive:true,
+plugins:{
+legend:{
+labels:{
+color:"#ffffff",
+font:{size:14}
+}
+}
+},
+scales:{
+y:{
+beginAtZero:true,
+ticks:{
+color:"#ffffff",
+font:{size:14}
+},
+grid:{
+color:"rgba(255,255,255,0.2)"
+}
+},
+x:{
+ticks:{
+color:"#ffffff",
+font:{size:14}
+},
+grid:{
+color:"rgba(255,255,255,0.1)"
+}
+}
+}
+}
+});
+</script>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

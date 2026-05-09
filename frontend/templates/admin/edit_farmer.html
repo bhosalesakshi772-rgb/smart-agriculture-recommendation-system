@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Farmer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+}
+
+body{
+display:flex;
+background:#f4f7fa;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:250px;
+height:100vh;
+background:#2c4b8e;
+color:white;
+padding:20px;
+position:fixed;
+left:0;
+top:0;
+}
+
+.sidebar img{
+width:140px;
+display:block;
+margin:0 auto 20px;
+border-radius:50%;
+}
+
+.sidebar a{
+display:block;
+padding:12px;
+margin:6px 0;
+color:white;
+text-decoration:none;
+border-radius:6px;
+font-size:15px;
+transition:0.3s;
+}
+
+.sidebar a:hover{
+background:rgba(255,255,255,0.2);
+}
+
+/* MAIN */
+.main{
+margin-left:250px;   /* ✅ only here */
+flex:1;
+display:flex;
+flex-direction:column;
+width:100%;
+min-height:100vh;
+}
+
+/* NAVBAR (FIXED) */
+.navbar{
+background:#2c4b8e;
+color:white;
+padding:15px 30px;
+font-size:16px;
+font-weight:100;
+
+/* 🔥 FIX: remove margin-left */
+text-align:center;
+
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* CARD CENTER PERFECT */
+.card{
+width:400px;
+margin:80px auto;   /* center horizontally */
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* INPUT */
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:6px;
+border:1px solid #ccc;
+outline:none;
+transition:0.2s;
+}
+
+/* 🔥 focus effect */
+input:focus{
+border-color:#2c4b8e;
+box-shadow:0 0 5px rgba(44,75,142,0.3);
+}
+
+/* BUTTON */
+button{
+padding:10px 20px;
+background:#2E7D32;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#1b5e20;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+<img src="{{ url_for('static', filename='images/logo.jpeg') }}">
+
+<a href="/admin/dashboard">Dashboard</a>
+<a href="/admin/farmers">Farmers</a>
+<a href="/admin/crop_dashboard">Crop Recommendation</a>
+<a href="/admin/yield_dashboard">Yield Prediction</a>
+<a href="#">Fertilizer Suggestion</a>
+<a href="/admin/market_dashboard">Market Dashboard</a>
+<a href="/admin/weather">Weather Info</a>
+<a href="#">Farming Tips</a>
+<a href="/logout">Logout</a>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- NAVBAR -->
+<!-- NAVBAR -->
+<div class="navbar">
+<h2>EDIT FARMER</h2>
+</div>
+
+<div class="card">
+
+<h2>Edit Farmer</h2>
+
+<form method="POST">
+<input type="text" name="name" value="{{farmer[1]}}" required>
+<input type="email" name="email" value="{{farmer[2]}}" required>
+
+<button>Update</button>
+</form>
+
+<br>
+<a href="/admin/farmers">⬅ Back</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Weather Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    font-family: Poppins;
+    background: linear-gradient(135deg,#00c9a7,#2c5364);
+    color: white;
+    margin: 0;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: rgba(0,0,0,0.3);
+}
+
+/* HEADER */
+.header {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 40px;
+}
+
+/* FORM */
+.form-box {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.form-box input {
+    padding: 14px 16px;
+    width: 280px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.form-box button {
+    padding: 14px 22px;
+    border-radius: 12px;
+    border: none;
+    background: #00e676;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.form-box button:hover {
+    background: #00c853;
+    transform: scale(1.05);
+}
+
+/* LAYOUT */
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+.main, .bottom {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Sections */
+.left { flex: 2; }
+.right { flex: 1; }
+.graph { flex: 2; }
+.smart { flex: 1; }
+
+/* CARD */
+.card {
+    padding: 20px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 15px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+/* BOX */
+.box {
+    background: rgba(0,0,0,0.3);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+/* LABEL */
+.label {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* VALUE */
+.value {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Chart */
+canvas {
+    background: white;
+    border-radius: 10px;
+}
+
+/* Smart */
+.tip {
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.blue { background:#0284c7; }
+.green { background:#16a34a; }
+.orange { background:#f59e0b; }
+.red { background:#ef4444; }
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div>🌦 Weather App</div>
+    <div>
+        <a href="/dashboard" style="color:white;">Dashboard</a>
+        <a href="/logout" style="color:white; margin-left:15px;">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+<div class="header">
+    <h1>🌦 Weather Checker</h1>
+</div>
+
+<form method="POST" class="form-box">
+    <input type="text" name="city" placeholder="Enter city" required>
+    <button type="submit">Check Weather</button>
+</form>
+
+{% if weather %}
+
+<h2 style="text-align:center;">{{ city }}</h2>
+
+<!-- TOP SECTION -->
+<div class="main">
+
+    <!-- WEATHER DETAILS -->
+    <div class="left card">
+        <h3>📊 Weather Details</h3>
+
+        <div class="grid">
+            <div class="box">
+                <div class="label">🌡 Temperature</div>
+                <div class="value">{{ weather.temperature }} °C</div>
+            </div>
+
+            <div class="box">
+                <div class="label">💧 Humidity</div>
+                <div class="value">{{ weather.humidity }} %</div>
+            </div>
+
+            <div class="box">
+                <div class="label">💨 Wind Speed</div>
+                <div class="value">{{ weather.windspeed }} km/h</div>
+            </div>
+
+            <div class="box">
+                <div class="label">🌥 Weather Condition</div>
+                <div class="value">{{ weather.condition }}</div>
+            </div>
+
+            <div class="box">
+                <div class="label">🌧 Rainfall</div>
+                <div class="value">{{ weather.precipitation }} mm</div>
+            </div>
+
+            <div class="box">
+                <div class="label">🔵 Air Pressure</div>
+                <div class="value">{{ weather.pressure }} mb</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ML INSIGHTS -->
+    <div class="right">
+        <h3>🌱 ML Insights</h3>
+
+        <div class="grid">
+            <div class="box">🌾 Crop<br>
+                {% if weather.temperature > 30 %}Cotton / Sugarcane
+                {% elif weather.temperature > 20 %}Wheat / Rice
+                {% else %}Barley / Peas{% endif %}
+            </div>
+
+            <div class="box">🌤 Climate<br>
+                {% if weather.temperature > 35 %}Hot
+                {% elif weather.humidity > 70 %}Humid
+                {% else %}Balanced{% endif %}
+            </div>
+
+            <div class="box">🌱 Soil Moisture<br>
+                {% if weather.precipitation > 5 %}Wet
+                {% elif weather.humidity > 60 %}Moderate
+                {% else %}Dry{% endif %}
+            </div>
+
+            <div class="box">🌿 Growth<br>
+                {% if weather.temperature > 20 and weather.humidity > 40 %}Good
+                {% else %}Slow{% endif %}
+            </div>
+
+            <div class="box">🦠 Disease Risk<br>
+                {% if weather.humidity > 80 %}High
+                {% elif weather.humidity > 60 %}Medium
+                {% else %}Low{% endif %}
+            </div>
+
+            <div class="box">🌞 Sunlight<br>
+                {% if weather.condition == "Sunny" %}Good
+                {% else %}Low{% endif %}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- BOTTOM SECTION -->
+<div class="bottom">
+
+    <!-- GRAPH -->
+    <div class="graph card">
+        <h3>📈 Weather Graph</h3>
+        <canvas id="weatherChart"></canvas>
+    </div>
+
+    <!-- SMART FARMING -->
+    <div class="smart card">
+        <h3>🚜 Smart Farming</h3>
+
+        <div class="tip blue">💧 Irrigation {% if weather.precipitation > 5 %}Not Needed{% else %}Needed{% endif %}</div>
+        <div class="tip green">🧪 Spray {% if weather.humidity > 80 %}Avoid{% else %}Safe{% endif %}</div>
+        <div class="tip orange">💨 Wind {% if weather.windspeed > 20 %}Unsafe{% else %}Safe{% endif %}</div>
+        <div class="tip red">🌡 Temp {% if weather.temperature > 35 %}High{% else %}Normal{% endif %}</div>
+
+    </div>
+
+</div>
+
+<!-- CHART -->
+<script>
+const ctx = document.getElementById('weatherChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Temp','Humidity','Wind','Pressure','Rain'],
+        datasets: [{
+            data: [
+                {{ weather.temperature }},
+                {{ weather.humidity }},
+                {{ weather.windspeed }},
+                {{ weather.pressure }},
+                {{ weather.precipitation }}
+            ],
+            backgroundColor: ['#ff6b6b','#4ecdc4','#54a0ff','#5f27cd','#1dd1a1']
+        }]
+    }
+});
+</script>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Market AI</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family:Poppins;
+background:linear-gradient(135deg,#0f2027,#2c5364,#00c9a7);
+color:white;
+margin:0;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+padding:15px 40px;
+background:rgba(0,0,0,0.3);
+}
+
+/* MAIN */
+.main{
+display:flex;
+justify-content:center;
+gap:40px;
+padding:40px;
+flex-wrap:wrap;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.1);
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+.left{width:350px;}
+.right{width:600px;}
+
+/* INPUT */
+select,input,button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+}
+
+input{
+background:rgba(255,255,255,0.2);
+color:white;
+}
+
+button{
+background:#00e676;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* VALUE */
+.value{
+font-size:45px;
+font-weight:bold;
+margin:10px 0;
+}
+
+/* BADGE */
+.badge{
+padding:8px 15px;
+border-radius:20px;
+margin:5px;
+display:inline-block;
+}
+
+.high{background:#00c853;}
+.medium{background:#ff9800;}
+.low{background:#f44336;}
+
+/* EXTRA */
+.extra{
+margin-top:15px;
+padding:15px;
+background:rgba(0,0,0,0.2);
+border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+<div>🌾 Smart Market AI</div>
+<div><a href="/dashboard" style="color:white;">Dashboard</a></div>
+</div>
+
+<div class="main">
+
+<!-- LEFT -->
+<div class="card left">
+
+<h2>Select Crop</h2>
+
+<form method="POST">
+
+<select name="crop">
+{% for c in crops %}
+<option value="{{c}}">{{c}}</option>
+{% endfor %}
+</select>
+
+<input type="text" name="city" placeholder="Enter City (Pune, Mumbai)" required>
+
+<button>Check Market</button>
+
+</form>
+
+</div>
+
+<!-- RIGHT -->
+{% if current %}
+
+<div class="card right">
+
+<h2>{{crop}} Market ({{location}})</h2>
+
+<div class="value">₹ {{current}}</div>
+
+{% if "High" in demand %}
+<span class="badge high">{{demand}}</span>
+{% elif "Medium" in demand %}
+<span class="badge medium">{{demand}}</span>
+{% else %}
+<span class="badge low">{{demand}}</span>
+{% endif %}
+
+<p><b>Suggestion:</b> {{suggestion}}</p>
+
+<p>Min: ₹ {{min_p}} | Max: ₹ {{max_p}}</p>
+<p>Profit: ₹ {{profit}}</p>
+
+<div class="extra">
+<p>Future Price: ₹ {{future_price}}</p>
+<p>Alert: {{alert}}</p>
+</div>
+
+<canvas id="chart"></canvas>
+
+</div>
+
+<script>
+
+var ctx = document.getElementById('chart');
+
+new Chart(ctx,{
+type:'line',
+data:{
+labels:["1","2","3","4","5","6","7","8","9","10"],
+datasets:[{
+label:"Price Trend",
+data:{{prices}},
+borderColor:"#00e676",
+backgroundColor:"rgba(0,230,118,0.2)",
+fill:true,
+tension:0.4
+}]
+},
+options:{
+plugins:{
+legend:{labels:{color:"#fff"}}
+},
+scales:{
+y:{ticks:{color:"#fff"}},
+x:{ticks:{color:"#fff"}}
+}
+}
+});
+
+</script>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

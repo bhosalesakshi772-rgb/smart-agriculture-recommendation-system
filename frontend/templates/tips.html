@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Farming Tips</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI;
+    background:linear-gradient(135deg,#00c9a7,#2c5364);
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 30px;
+    background:#065f46;
+}
+.logo{font-size:22px;font-weight:bold;}
+.nav-links a{
+    margin-left:20px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+}
+
+/* MAIN */
+.container{
+    display:flex;
+    gap:20px;
+    padding:20px;
+}
+
+/* LEFT CHAT */
+.chat-section{
+    width:30%;
+    background:rgba(255,255,255,0.2);
+    padding:15px;
+    border-radius:15px;
+    height:500px;
+    display:flex;
+    flex-direction:column;
+}
+
+.chat-box{
+    flex:1;
+    overflow-y:auto;
+    margin-bottom:10px;
+}
+
+/* message */
+.msg{
+    padding:10px;
+    margin:5px;
+    border-radius:10px;
+    max-width:80%;
+}
+.user{
+    background:#00ffae;
+    color:black;
+    align-self:flex-end;
+}
+.bot{
+    background:white;
+    color:black;
+}
+
+/* input */
+.input-area{
+    display:flex;
+}
+input{
+    flex:1;
+    padding:10px;
+    border-radius:10px;
+    border:none;
+}
+button{
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#00ffae;
+    margin-left:5px;
+    cursor:pointer;
+}
+
+/* RIGHT SIDE */
+.right{
+    width:70%;
+}
+
+/* cards */
+.card{
+    background:rgba(255,255,255,0.2);
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">🌾 Smart Agriculture</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- LEFT CHATBOT -->
+<div class="chat-section">
+    <h3>🤖 Ask Farming Help</h3>
+
+    <div class="chat-box" id="chatBox"></div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Ask simple question...">
+        <button onclick="sendMsg()">Send</button>
+    </div>
+</div>
+
+<!-- RIGHT CONTENT -->
+<div class="right">
+
+<!-- WEATHER -->
+<div class="card">
+    <h2>🌦 Live Weather</h2>
+    {% if weather %}
+        <p>Temperature: {{ weather.temperature }} °C</p>
+        <p>Humidity: {{ weather.humidity }} %</p>
+        <p>Condition: {{ weather.condition }}</p>
+    {% else %}
+        <p>⚠️ Weather not available</p>
+    {% endif %}
+</div>
+
+<!-- SMART TIPS -->
+<div class="card">
+    <h2>🌱 Today’s Smart Advice</h2>
+    {% for tip in tips %}
+        <p>{{ tip }}</p>
+    {% endfor %}
+</div>
+
+<!-- EXTRA -->
+<div class="grid">
+
+<div class="card">
+    <h3>🌧 Weather Tip</h3>
+    <p>Avoid fertilizer before rain</p>
+</div>
+
+<div class="card">
+    <h3>💰 Profit Tip</h3>
+    <p>Sell crops when price is high</p>
+</div>
+
+<div class="card">
+    <h3>🚜 Field Advice</h3>
+    <p>Keep soil moist and healthy</p>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<script>
+function sendMsg(){
+    let input = document.getElementById("userInput");
+    let msg = input.value;
+
+    if(msg.trim()=="") return;
+
+    let chatBox = document.getElementById("chatBox");
+
+    // user msg
+    chatBox.innerHTML += `<div class="msg user">${msg}</div>`;
+
+    fetch("/ask_ai",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({question:msg})
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        chatBox.innerHTML += `<div class="msg bot">${data.answer}</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    });
+
+    input.value="";
+}
+</script>
+
+</body>
+</html>

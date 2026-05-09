@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Crop Recommendation</title>
+
+<style>
+
+/* BACKGROUND */
+body{
+margin:0;
+font-family:Poppins;
+background:linear-gradient(135deg,#0f2027,#2c5364,#00c9a7);
+color:white;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+padding:15px 40px;
+background:rgba(0,0,0,0.3);
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:500;
+}
+
+.navbar a:hover{
+color:#00e676;
+}
+
+/* MAIN CONTAINER CENTER */
+.main{
+display:flex;
+justify-content:center;
+align-items:center;
+height:85vh;
+}
+
+/* CARD */
+.container{
+width:420px;
+background:rgba(255,255,255,0.1);
+padding:35px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 25px rgba(0,0,0,0.4);
+text-align:center;
+animation:fadeIn 0.7s ease-in-out;
+}
+
+/* INPUT DESIGN */
+input{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:none;
+border-radius:8px;
+background:rgba(255,255,255,0.2);
+color:white;
+font-size:14px;
+}
+
+input::placeholder{
+color:#ddd;
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:12px;
+background:#00e676;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+background:#00c853;
+transform:scale(1.02);
+}
+
+/* RESULT */
+.result{
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+background:rgba(0,0,0,0.3);
+padding:15px;
+border-radius:10px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div>🌾 SmartAgri AI</div>
+<div>
+<a href="/">Home</a>
+<a href="/dashboard">Dashboard</a>
+<a href="/logout">Logout</a>
+</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="container">
+
+<h2>🌱 Crop Recommendation</h2>
+
+<form method="POST">
+
+<input type="number" name="N" placeholder="Nitrogen" required>
+<input type="number" name="P" placeholder="Phosphorus" required>
+<input type="number" name="K" placeholder="Potassium" required>
+
+<input type="number" step="any" name="temperature" placeholder="Temperature" required>
+<input type="number" step="any" name="humidity" placeholder="Humidity" required>
+<input type="number" step="any" name="ph" placeholder="Soil pH" required>
+<input type="number" step="any" name="rainfall" placeholder="Rainfall" required>
+
+<button>Recommend Crop</button>
+
+</form>
+
+{% if result %}
+<div class="result">
+🌾 Recommended Crop: {{result}}
+</div>
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>

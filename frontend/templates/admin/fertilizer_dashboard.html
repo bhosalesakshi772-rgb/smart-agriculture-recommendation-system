@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fertilizer Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+}
+
+body{
+display:flex;
+background:#f4f7fa;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:250px;
+height:100vh;
+background:#2c4b8e;
+color:white;
+padding:20px;
+position:fixed;
+top:0;
+left:0;
+}
+
+.sidebar img{
+width:140px;
+display:block;
+margin:0 auto 20px;
+border-radius:50%;
+}
+
+.sidebar a{
+display:block;
+padding:12px;
+margin:6px 0;
+color:white;
+text-decoration:none;
+border-radius:6px;
+transition:0.3s;
+}
+
+.sidebar a:hover{
+background:rgba(255,255,255,0.2);
+}
+
+/* MAIN */
+.main{
+margin-left:250px;
+width:100%;
+}
+
+/* NAVBAR */
+.navbar{
+background:#2c4b8e;
+color:white;
+padding:15px;
+font-size:22px;
+font-weight:600;
+text-align:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+/* CARDS */
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.card{
+padding:20px;
+border-radius:12px;
+color:white;
+text-align:center;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card p{
+font-size:22px;
+font-weight:bold;
+}
+
+.card:nth-child(1){background:#1e88e5;}
+.card:nth-child(2){background:#43a047;}
+.card:nth-child(3){background:#fbc02d;color:black;}
+.card:nth-child(4){background:#e53935;}
+.card:nth-child(5){background:#8e24aa;}
+
+/* TABLE */
+.table-box{
+width:90%;
+margin:20px auto;
+background:white;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+padding:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid #ddd;
+}
+
+th{
+background:#2E7D32;
+color:white;
+}
+
+/* CHART */
+.chart-box{
+width:90%;
+margin:20px auto;
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+<img src="{{ url_for('static', filename='images/logo.jpeg') }}">
+
+<a href="/admin/dashboard">Dashboard</a>
+<a href="/admin/farmers">Farmers</a>
+<a href="/admin/crop_dashboard">Crop Recommendation</a>
+<a href="/admin/yield_dashboard">Yield Prediction</a>
+<a href="/admin/fertilizer_dashboard">Fertilizer Suggestion</a>
+<a href="/admin/market_dashboard">Market Dashboard</a>
+<a href="/admin/weather">Weather Info</a>
+<a href="#">Farming Tips</a>
+<a href="/logout">Logout</a>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="navbar">
+🌾 Fertilizer Recommendation Dashboard
+</div>
+
+<!-- CARDS -->
+<div class="cards">
+
+<div class="card">
+<h3>Total Suggestions</h3>
+<p>{{total}}</p>
+</div>
+
+<div class="card">
+<h3>Unique Crops</h3>
+<p>{{unique_crops}}</p>
+</div>
+
+<div class="card">
+<h3>Today Requests</h3>
+<p>{{today}}</p>
+</div>
+
+<div class="card">
+<h3>Most Used Fertilizer</h3>
+<p>{{top_fertilizer[0][0] if top_fertilizer else 'N/A'}}</p>
+</div>
+
+<div class="card">
+<h3>Total Users</h3>
+<p>{{users}}</p>
+</div>
+
+</div>
+
+<!-- TABLE -->
+<div class="table-box">
+
+<h3>Recent Fertilizer Suggestions</h3>
+
+<table>
+<tr>
+<th>User ID</th>
+<th>Crop</th>
+<th>Soil</th>
+<th>Fertilizer</th>
+<th>Date</th>
+</tr>
+
+{% if recent %}
+    {% for r in recent %}
+    <tr>
+        <td>{{r[0]}}</td>
+        <td>{{r[1]}}</td>
+        <td>{{r[2]}}</td>
+        <td>{{r[3]}}</td>
+        <td>{{r[4]}}</td>
+    </tr>
+    {% endfor %}
+{% else %}
+<tr>
+<td colspan="5" style="text-align:center;">No Data Available</td>
+</tr>
+{% endif %}
+
+</table>
+
+</div>
+
+<!-- CHART -->
+<div class="chart-box">
+<canvas id="fertChart"></canvas>
+</div>
+
+<script>
+
+let labels = {{ fertilizer_names | tojson }};
+let data = {{ fertilizer_counts | tojson }};
+
+if(labels.length === 0){
+    labels = ["No Data"];
+    data = [1];
+}
+
+new Chart(document.getElementById("fertChart"), {
+type: "pie",
+data: {
+labels: labels,
+datasets: [{
+data: data,
+backgroundColor: ["#1e88e5","#43a047","#fbc02d","#e53935","#8e24aa"]
+}]
+}
+});
+
+</script>
+
+</div>
+
+</body>
+</html>

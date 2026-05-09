@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fertilizer Suggestion</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    background: linear-gradient(to right,#00c9a7,#2c5364);
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 30px;
+    background:#0f172a;
+}
+
+.navbar .left{
+    font-size:20px;
+    font-weight:bold;
+}
+
+.navbar .right a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+}
+
+/* LAYOUT */
+.main{
+    display:flex;
+    padding:30px;
+}
+
+/* LEFT FORM */
+.form-box{
+    width:40%;
+    background:rgba(0,0,0,0.4);
+    padding:20px;
+    border-radius:10px;
+}
+
+/* RIGHT RESULT */
+.result-box{
+    width:60%;
+    margin-left:20px;
+    background:rgba(0,0,0,0.4);
+    padding:20px;
+    border-radius:10px;
+}
+
+/* INPUT */
+input, select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+    border:none;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:12px;
+    background:#00e676;
+    border:none;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* RESULT BOX */
+.card{
+    background:#1e293b;
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+canvas{
+    background:white;
+    border-radius:10px;
+    margin-top:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="left">🌾 Smart Agri</div>
+    <div class="right">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/">Home</a>
+    </div>
+</div>
+
+<div class="main">
+
+<!-- LEFT SIDE -->
+<div class="form-box">
+
+<h2>🌱 Fertilizer Input</h2>
+
+<form method="POST">
+
+<label>Crop</label>
+<select name="crop" required>
+<option value="">Select Crop</option>
+<option>Wheat</option>
+<option>Cotton</option>
+<option>Ground Nuts</option>
+</select>
+
+<label>Soil Type</label>
+<select name="soil" required>
+<option value="">Select Soil</option>
+<option>Black</option>
+<option>Red</option>
+</select>
+
+<label>Temperature</label>
+<input type="number" name="temp" placeholder="Enter temperature" required>
+
+<label>Soil Moisture</label>
+<select name="moisture" required>
+<option value="">Select</option>
+<option value="10">Dry</option>
+<option value="50">Normal</option>
+<option value="90">Wet</option>
+</select>
+
+<label>Nitrogen</label>
+<select name="nitrogen" required>
+<option value="">Select</option>
+<option value="low">Low</option>
+<option value="medium">Medium</option>
+<option value="high">High</option>
+</select>
+
+<label>Phosphorous</label>
+<select name="phosphorous" required>
+<option value="">Select</option>
+<option value="low">Low</option>
+<option value="medium">Medium</option>
+<option value="high">High</option>
+</select>
+
+<label>Potassium</label>
+<select name="potassium" required>
+<option value="">Select</option>
+<option value="low">Low</option>
+<option value="medium">Medium</option>
+<option value="high">High</option>
+</select>
+
+<button type="submit">Get Suggestion</button>
+
+</form>
+
+{% if error %}
+<p style="color:red;">{{error}}</p>
+{% endif %}
+
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="result-box">
+
+<h2>📊 Result</h2>
+
+{% if result %}
+
+<div class="card">
+<h3>Recommended Fertilizer:</h3>
+<p>{{result}}</p>
+</div>
+
+<div class="card">
+<h3>Advice:</h3>
+<p>{{advice}}</p>
+</div>
+
+<!-- GRAPH -->
+<canvas id="chart"></canvas>
+
+<script>
+new Chart(document.getElementById("chart"), {
+    type: 'bar',
+    data: {
+        labels: ['Nitrogen','Phosphorous','Potassium'],
+        datasets: [{
+            label: 'Soil Values',
+            data: [{{n}}, {{p}}, {{k}}]
+        }]
+    }
+});
+</script>
+
+{% else %}
+<p>📊 Result will appear here</p>
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>

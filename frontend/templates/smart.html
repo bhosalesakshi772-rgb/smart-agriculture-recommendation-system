@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart AI Decision</title>
+
+<style>
+body{
+font-family:Poppins;
+background:linear-gradient(135deg,#0f2027,#2c5364,#00c9a7);
+color:white;
+text-align:center;
+}
+
+.box{
+width:500px;
+margin:50px auto;
+background:rgba(255,255,255,0.1);
+padding:30px;
+border-radius:20px;
+}
+
+select,button{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+}
+
+button{background:#00e676;}
+.result{margin-top:20px;font-size:20px;}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>🧠 Smart Farming AI</h2>
+
+<form method="POST">
+<select name="crop">
+<option>Rice</option>
+<option>Wheat</option>
+<option>Cotton</option>
+</select>
+
+<button>Analyze</button>
+</form>
+
+{% if decision %}
+<div class="result">
+
+<p>💰 Price: ₹ {{price}}</p>
+<p>🤖 Decision: <b>{{decision}}</b></p>
+<p>🌱 Best Crop Next: {{best_crop}}</p>
+
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>

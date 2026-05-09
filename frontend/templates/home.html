@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Agriculture</title>
+
+<style>
+body{
+margin:0;
+font-family:Poppins;
+background:#f5f5f5;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#2c3e50;
+padding:15px 40px;
+}
+
+.logo{
+color:white;
+font-size:22px;
+font-weight:bold;
+}
+
+.nav-links a{
+color:white;
+margin-left:20px;
+text-decoration:none;
+}
+
+/* HERO */
+.hero{
+height:90vh;
+background:url("https://images.unsplash.com/photo-1500382017468-9049fed747ef");
+background-size:cover;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+}
+
+.hero h1{
+font-size:50px;
+}
+
+.btn{
+background:#1abc9c;
+padding:12px 25px;
+color:white;
+text-decoration:none;
+border-radius:5px;
+}
+
+/* FEATURES */
+.features{
+display:flex;
+justify-content:center;
+gap:30px;
+padding:50px;
+flex-wrap:wrap;
+}
+
+.card{
+background:white;
+padding:25px;
+width:250px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+/* ================= NEW SECTION ================= */
+
+.smart-features {
+    background: linear-gradient(135deg, #ffe27a, #ffb347, #ff8c42);
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.smart-features h2 {
+    color: #f6fbf8;
+    font-size: 36px;
+    margin-bottom: 40px;
+}
+
+.smart-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    width: 80%;
+    margin: auto;
+}
+
+.smart-card {
+    background: #f8f8f8;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.smart-card:hover {
+    transform: translateY(-10px);
+}
+
+.smart-card i {
+    font-size: 40px;
+    color: #22c55e;
+    margin-bottom: 15px;
+}
+
+.smart-card h3 {
+    margin-bottom: 10px;
+}
+
+.smart-card p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* ================= EXTRA SECTION (AI + IoT) ================= */
+
+.ai-section{
+background:#ffffff;
+padding:60px 20px;
+text-align:center;
+}
+
+.ai-section h2{
+font-size:32px;
+margin-bottom:30px;
+}
+
+.ai-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+width:80%;
+margin:auto;
+}
+
+.ai-box{
+background:#f1f5f9;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.ai-box:hover{
+transform:scale(1.05);
+}
+
+.ai-box img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+.ai-box h3{
+margin-bottom:8px;
+}
+
+.ai-box p{
+font-size:14px;
+color:#444;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<a href="{{ url_for('admin_dashboard') }}" class="logo">🌾 SmartAgri</a>
+
+<div class="nav-links">
+<a href="/">Home</a>
+<a href="#features">Features</a> <!-- 🔥 NEW -->
+<a href="/login">Login</a>
+<a href="/register">Register</a>
+</div>
+</div>
+
+<div class="hero">
+<div>
+<h1>Smart Agriculture System 🌱</h1>
+<p>AI based farming solutions for better yield</p>
+<a href="/login" class="btn">Get Started</a>
+</div>
+</div>
+
+<!-- ================= 6 BOXES ================= -->
+
+<div id="features" class="smart-features">
+
+<h2>Smart Farming Features</h2>
+
+<div class="smart-grid">
+
+<div class="smart-card">
+<i>🌱</i>
+<h3>Crop Recommendation</h3>
+<p>Get best crop suggestions based on soil, weather & climate data using ML.</p>
+</div>
+
+<div class="smart-card">
+<i>📈</i>
+<h3>Yield Prediction</h3>
+<p>Predict crop yield accurately with advanced machine learning models.</p>
+</div>
+
+<div class="smart-card">
+<i>🌤</i>
+<h3>Weather Insights</h3>
+<p>Real-time weather data and forecasts for optimal farming decisions.</p>
+</div>
+
+<div class="smart-card">
+<i>💰</i>
+<h3>Market Prices</h3>
+<p>Track and predict market prices for maximum profit optimization.</p>
+</div>
+
+<div class="smart-card">
+<i>🧪</i>
+<h3>Fertilizer Guide</h3>
+<p>Personalized fertilizer recommendations for different crops & soils.</p>
+</div>
+
+<div class="smart-card">
+<i>💡</i>
+<h3>Farming Tips</h3>
+<p>Expert tips and best practices for modern sustainable agriculture.</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= AI / IOT SECTION ================= -->
+
+<div class="ai-section">
+
+<h2>🚀 Advanced Smart Agriculture Technologies</h2>
+
+<div class="ai-grid">
+
+<div class="ai-box">
+<img src="{{ url_for('static', filename='images/AI.jpg') }}">
+<h3>AI Crop Analysis</h3>
+<p>Artificial Intelligence analyzes soil and weather patterns for better decision making.</p>
+</div>
+
+<div class="ai-box">
+<img src="{{ url_for('static', filename='images/IOT.jpg') }}">
+<h3>IoT Sensors</h3>
+<p>Real-time soil moisture and temperature monitoring using IoT devices.</p>
+</div>
+
+<div class="ai-box">
+<img src="https://images.unsplash.com/photo-1602052577122-f73b9710adba">
+<h3>Smart Irrigation</h3>
+<p>Automated irrigation systems based on real-time data.</p>
+</div>
+
+<div class="ai-box">
+<img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6">
+<h3>Disease Detection</h3>
+<p>Detect plant diseases using image processing and AI models.</p>
+</div>
+
+<div class="ai-box">
+<img src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf">
+<h3>Drone Monitoring</h3>
+<p>Use drones for crop monitoring and large farm analysis.</p>
+</div>
+
+<div class="ai-box">
+<img src="https://images.unsplash.com/photo-1492496913980-501348b61469">
+<h3>Smart Farming System</h3>
+<p>Complete integration of ML, IoT and automation in agriculture.</p>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
